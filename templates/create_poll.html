@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create Poll</h1>
+
+<form action="" method="post">
+    {% csrf_token %}
+
+    <h3>Poll</h3>
+    {{ form.as_p }}
+
+    <h3>Options:</h3>
+    {{ option_form.as_p }}
+
+    <button type="submit" class="btn btn-outline-danger">Create</button>
+</form>
+
+{% endblock content %}

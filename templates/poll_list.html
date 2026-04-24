@@ -5,7 +5,8 @@
     <div class="col">
         <div class="card h-100">
             <div class="card-body">
-                <h5 class="card-title">{{ poll.question }}</h5>
+                <h5 class="card-title">
+                    <a href="{% url 'poll-detail' poll.pk %}" class="fst-italic text-decoration-none text-dark">{{ poll.question }}</a></h5>
             </div>
         </div>
     </div>

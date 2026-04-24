@@ -15,6 +15,9 @@
             <a class="navbar-brand" href="/">OnlineVote</a>
             {% if user.is_authenticated %}
                 Welcome!!{{ user.username }}
+
+                <a href="{% url 'poll-create' %}" class="btn btn-outline-secondary">Create New Poll</a>
+
                 <form action="{% url 'logout' %}" method="post">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-outline-secondary">Logout</button>

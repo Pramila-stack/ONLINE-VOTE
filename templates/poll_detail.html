@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ poll.question }}</h2>
+{% if voted %}
+<p>You already voted.</p>
+<a href="{% url 'poll-results' poll.pk %}" class="btn btn-outline-success">View Results</a>
+<a href="{% url 'poll-list' %}" class="btn btn-outline-danger">Back to polls</a>
+{% else %}
+<form action="" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-outline-primary">Vote</button>
+</form>
+{% endif %}
+
+
+{% endblock content %}
+

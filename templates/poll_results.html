@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<h1>{{ poll.question }}</h1>
+
+<ul class="list-group">
+    {% for option in poll.options.all %}
+        <li class="list-group-item d-flex justify-content-between">
+            {{ option.option_text }}
+            <span class="badge bg-primary rounded-pill">{{ option.vote_count }}</span>
+        </li>
+    {% endfor %}
+</ul>
+
+
+<a href="{% url 'poll-list' %}" class="btn btn-outline-danger">Back To polls</a>
+
+{% endblock content %}
